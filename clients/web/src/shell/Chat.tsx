@@ -1169,7 +1169,7 @@ export default function Chat({
       )}
       {messages.length === 0 && !loading && (
         pinned ? (
-          <div className="chat-empty">Ask Vigil to investigate a finding, correlate activity, or summarize a case.</div>
+          <div className="chat-empty">Ask SENTRIX to investigate a finding, correlate activity, or summarize a case.</div>
         ) : (
           <div className="chat-empty dock">
             <div className="ce-head">
@@ -1209,7 +1209,7 @@ export default function Chat({
                 <Icon name="sparkle" size={14} className="vs-spark" />
               )}
               <span className="vs-label">
-                {isProcessingTools ? 'Vigil is running tools' : streamText ? 'Vigil is responding' : streamReasoning ? 'Vigil is thinking' : 'Vigil is working on it'}
+                {isProcessingTools ? 'SENTRIX is running tools' : streamText ? 'SENTRIX is responding' : streamReasoning ? 'SENTRIX is thinking' : 'SENTRIX is working on it'}
                 …
               </span>
             </div>
@@ -1289,8 +1289,8 @@ export default function Chat({
         <textarea
           ref={taRef}
           rows={1}
-          placeholder={lockedCaseId ? 'Ask about this case' : 'Ask Vigil · @ to attach a case'}
-          aria-label={lockedCaseId ? 'Ask about this case' : 'Ask Vigil'}
+          placeholder={lockedCaseId ? 'Ask about this case' : 'Ask SENTRIX · @ to attach a case'}
+          aria-label={lockedCaseId ? 'Ask about this case' : 'Ask SENTRIX'}
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={onKeyDown}
@@ -1482,7 +1482,7 @@ export default function Chat({
   return (
     <>
     {pinned ? (
-      <section className={`case-composer${threadOpen ? ' thread-open' : ''}`} aria-label="Ask Vigil">
+      <section className={`case-composer${threadOpen ? ' thread-open' : ''}`} aria-label="Ask SENTRIX">
         {threadOpen && <ThreadGrip bodyRef={bodyRef} {...thread} />}
         {messages.length > 0 && (
           <button type="button" className="composer-fold" aria-expanded={threadOpen} onClick={() => setThreadOpen((openThread) => !openThread)}>
@@ -1505,7 +1505,7 @@ export default function Chat({
       ref={panelRef}
       className={`chat${open ? ' open' : ''}${full ? ' full' : ''}`}
       role="dialog"
-      aria-label="Ask Vigil"
+      aria-label="Ask SENTRIX"
       aria-hidden={!open}
       onKeyDown={onPanelKeyDown}
     >
@@ -1514,7 +1514,7 @@ export default function Chat({
       )}
       <div className="chat-head">
         <span className="ch-ico"><VigilMark /></span>
-        <h3 className="ch-title">Ask Vigil</h3>
+        <h3 className="ch-title">Ask SENTRIX</h3>
         {agent && <span className="ch-agent" title={`Runs under the ${agent.name} agent`}>{agent.name}</span>}
         <span className="ch-convo" title={convoTitle}>{convoTitle}</span>
         <div className="hbtns">
@@ -1552,7 +1552,7 @@ export default function Chat({
               <Icon name={full ? 'shrink' : 'fit'} />
             </button>
           )}
-          <button type="button" title="Close Ask Vigil" aria-label="Close Ask Vigil" onClick={onClose}><Icon name="close" /></button>
+          <button type="button" title="Close Ask SENTRIX" aria-label="Close Ask SENTRIX" onClick={onClose}><Icon name="close" /></button>
         </div>
       </div>
       {historyOpen ? (

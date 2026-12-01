@@ -6,7 +6,7 @@ export const FALLBACK_KEY = 'fallback_model_id'
 
 export const COMPONENT_LABELS: Record<string, { label: string; description: string }> = {
   chat_default: {
-    label: 'Chat (Ask Vigil)',
+    label: 'Chat (Ask SENTRIX)',
     description: 'Default for chat and anything not set below',
   },
   triage: {

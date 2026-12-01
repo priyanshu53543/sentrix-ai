@@ -49,14 +49,14 @@ const STEP_COPY: Record<StepId, StepCopy> = {
   checks: {
     rail: 'Before you start',
     sub: 'System checks',
-    title: 'Welcome to Vigil',
-    desc: 'Vigil investigates your security alerts with AI agents and asks you before it changes anything. Setup takes about 15 minutes, and your progress is saved if you leave.',
+    title: 'Welcome to SENTRIX',
+    desc: 'SENTRIX investigates your security alerts with AI agents and asks you before it changes anything. Setup takes about 15 minutes, and your progress is saved if you leave.',
   },
   data: {
     rail: 'Connect your data',
     sub: 'At least one alert source',
     title: 'Connect your data',
-    desc: 'Pick where your alerts live. Vigil reads alerts from it and asks before it changes anything there. You can add more sources later.',
+    desc: 'Pick where your alerts live. SENTRIX reads alerts from it and asks before it changes anything there. You can add more sources later.',
   },
   ai: {
     rail: 'Choose where AI runs',
@@ -67,11 +67,11 @@ const STEP_COPY: Record<StepId, StepCopy> = {
   workflows: {
     rail: 'Agents and workflows',
     sub: 'What runs, and what may act alone',
-    title: 'Choose what Vigil does on its own',
-    desc: 'Each workflow tests possible explanations for an alert and gathers evidence for and against each one. Below the workflows, choose whether Vigil may make changes that can be undone without asking.',
+    title: 'Choose what SENTRIX does on its own',
+    desc: 'Each workflow tests possible explanations for an alert and gathers evidence for and against each one. Below the workflows, choose whether SENTRIX may make changes that can be undone without asking.',
     card: {
       title: 'Workflows and autonomy',
-      desc: 'Turn off any workflow you do not want. The first switch lets Vigil start them on new alerts.',
+      desc: 'Turn off any workflow you do not want. The first switch lets SENTRIX start them on new alerts.',
     },
   },
   limits: {
@@ -87,7 +87,7 @@ const STEP_COPY: Record<StepId, StepCopy> = {
   done: {
     rail: '',
     sub: '',
-    title: 'Vigil is ready',
+    title: 'SENTRIX is ready',
     desc: 'The console works from here. Reopen this pass from the account menu.',
     card: { title: 'Summary' },
   },

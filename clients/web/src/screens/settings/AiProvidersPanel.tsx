@@ -346,7 +346,7 @@ export default function AiProvidersPanel({ notify, addProviderRequested, onAddPr
               <tr>
                 <th style={{ minWidth: 'var(--col-main-min)' }}>
                   Key
-                  <span className="col-low-note">Credential, share and models allowed are hidden while Ask Vigil is open</span>
+                  <span className="col-low-note">Credential, share and models allowed are hidden while Ask SENTRIX is open</span>
                 </th>
                 <th className="col-low">Credential</th><th className="col-low">Share</th><th className="col-low">Models allowed</th><th>Health</th>
                 <th className="col-act" style={{ textAlign: 'right' }}>Edit</th>

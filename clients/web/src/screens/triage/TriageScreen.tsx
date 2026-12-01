@@ -307,7 +307,7 @@ function WorkDone({ row, openCase }: { row: TriageRow; openCase: (id: string) =>
   const started = row.state === 'launched'
   return (
     <>
-      <span className="tq-h">What Vigil did</span>
+      <span className="tq-h">What SENTRIX did</span>
       {!run && (
         <p className="tq-reasoning">
           {started
@@ -461,7 +461,7 @@ const TriageScreen: (props: ConsoleScreenProps) => JSX.Element = ({ openCase, se
       key: 'alert',
       label: 'Alert, in the source’s words',
       // shown only while the col-low columns are hidden (styles.css, .col-low-note)
-      header: <>Alert, in the source’s words<span className="col-low-note tq-hide-note">Source, intake score, arrived and picked up in are hidden while Ask Vigil is open</span></>,
+      header: <>Alert, in the source’s words<span className="col-low-note tq-hide-note">Source, intake score, arrived and picked up in are hidden while Ask SENTRIX is open</span></>,
       render: (row) => {
         const text = alertText(row)
         // the full description stays reachable when a title stands in for it

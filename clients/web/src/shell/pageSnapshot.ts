@@ -1,4 +1,4 @@
-// What the open page shows, in a few lines of text, so Ask Vigil can answer
+// What the open page shows, in a few lines of text, so Ask SENTRIX can answer
 // "what matters on this page?" from the rows on screen. A screen registers it
 // with usePageSnapshot; Chat sends the one for the current page.
 import { useEffect } from 'react'

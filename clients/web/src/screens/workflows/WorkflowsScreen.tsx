@@ -150,7 +150,7 @@ function CommandsTab() {
   return (
     <div className="px-[22px] py-5 flex flex-col gap-3">
       <span className="text-xs leading-[1.45] text-[var(--tx2)]">
-        Type a command in search or in Ask Vigil. Each command runs a workflow or an action; anything that changes something still asks you.
+        Type a command in search or in Ask SENTRIX. Each command runs a workflow or an action; anything that changes something still asks you.
       </span>
       {/* rows keep their columns and the table scrolls in its card when narrow; no row opens, so no cell clips its text */}
       <div role="table" aria-label="Commands" className="bg-[var(--bg1)] border border-[var(--ln0)] rounded-[14px] overflow-x-auto">
@@ -4255,7 +4255,7 @@ function AgentTable({ agents, onOpen, onToggle, renderActions }: {
           <col className="c-runs col-low" /><col className="c-success" /><col className="c-on" />
         </colgroup>
         <thead><tr>
-          <th>Agent<span className="col-low-note ag-hide-note">Skills, changes things and runs are hidden while Ask Vigil is open</span></th>
+          <th>Agent<span className="col-low-note ag-hide-note">Skills, changes things and runs are hidden while Ask SENTRIX is open</span></th>
           <th>What it does</th><th>Model</th><th className="col-low">Skills</th><th className="col-low">Changes things?</th><th className="col-low">Runs, 7 days</th>
           <th><span className="ag-th-info">Success<InfoTip label="How success is calculated" {...SUCCESS_TIP} /></span></th><th>On</th>
         </tr></thead>

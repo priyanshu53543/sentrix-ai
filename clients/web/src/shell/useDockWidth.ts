@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-/** The Ask Vigil dock's width the person chose, kept across pages. */
+/** The Ask SENTRIX dock's width the person chose, kept across pages. */
 const KEY = 'soc.chat.dockWidth'
 /** The dock's width until the person drags its edge. */
 export const DOCK_WIDTH = 400

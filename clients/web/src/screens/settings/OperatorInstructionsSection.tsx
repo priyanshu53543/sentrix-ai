@@ -19,7 +19,7 @@ const PLACEHOLDER = [
 const bytes = (text: string) => new TextEncoder().encode(text).length
 
 /** Settings › Operator instructions (#4918): one free-text value, appended to the system prompt of
- * every model call an agent run makes (investigations, hunts, root cause, compose phases, Ask Vigil).
+ * every model call an agent run makes (investigations, hunts, root cause, compose phases, Ask SENTRIX).
  * Runs started after a save carry it; a run in progress keeps what it started with. */
 export default function OperatorInstructionsSection({ notify }: SectionProps) {
   const { hasPermission } = useAuth()
@@ -65,7 +65,7 @@ export default function OperatorInstructionsSection({ notify }: SectionProps) {
   return (
     <SettingsCard
       title="Instructions for every agent"
-      desc="Added to the end of every agent’s system prompt: investigations, hunts, root cause, workflow steps and Ask Vigil. A run keeps the text it started with."
+      desc="Added to the end of every agent’s system prompt: investigations, hunts, root cause, workflow steps and Ask SENTRIX. A run keeps the text it started with."
       actions={canEdit && (
         <>
           {dirty && <button className="btn ghost" onClick={() => setDraft(saved ?? '')} disabled={saving}>Discard</button>}

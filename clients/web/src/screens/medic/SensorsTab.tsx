@@ -61,7 +61,7 @@ export function SensorsTab({ status, open }: { status: StatusRead; open: (id: st
   const cols: ColumnDef<Sensor>[] = [
     {
       key: 'id', label: 'Sensor',
-      header: <>Sensor<span className="col-low-note mdc-hide-note">Since, last good reading and dropped lines are hidden while Ask Vigil is open</span></>,
+      header: <>Sensor<span className="col-low-note mdc-hide-note">Since, last good reading and dropped lines are hidden while Ask SENTRIX is open</span></>,
       render: (s) => <span className="mdc-mono mdc-wrap" title={safeTitle(s.id)}>{safeText(s.id)}</span>,
     },
     {

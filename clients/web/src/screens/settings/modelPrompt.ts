@@ -1,4 +1,4 @@
-/** Chat (Ask Vigil) is what an agent with no assignment of its own shows.
+/** Chat (Ask SENTRIX) is what an agent with no assignment of its own shows.
     With Chat empty, those rows read Not set. An agent that already has its
     own model does not. */
 export function chatModelUnset(
@@ -23,6 +23,6 @@ export function requestAgentModelPick() {
 }
 
 export const MODEL_UNSET_NOTE =
-  'Chat is still Not set. Pick a model for Chat (Ask Vigil); every agent without its own model uses it.'
+  'Chat is still Not set. Pick a model for Chat (Ask SENTRIX); every agent without its own model uses it.'
 
 export const KEY_SAVED_UNSET = 'Key saved. Chat is still Not set — pick a model.'

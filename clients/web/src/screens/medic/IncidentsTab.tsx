@@ -95,7 +95,7 @@ export function IncidentsTab({ status, incidentId, open }: {
     {
       key: 'what', label: 'What',
       // shown only while the col-low columns are hidden (styles.css, .col-low-note)
-      header: <>What<span className="col-low-note mdc-hide-note">Lane, duration and rating are hidden while Ask Vigil is open</span></>,
+      header: <>What<span className="col-low-note mdc-hide-note">Lane, duration and rating are hidden while Ask SENTRIX is open</span></>,
       render: ({ inc, child, kids }) => (
         <div className="mdc-what">
           <button type="button" className={`mdc-open${child ? ' child' : ''}`} title={safeTitle(what(inc))} onClick={(e) => { e.stopPropagation(); open(inc.incident_id) }}>

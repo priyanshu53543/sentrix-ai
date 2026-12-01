@@ -187,13 +187,13 @@ export const COMMANDS: CommandDef[] = [
     id: 'ask',
     name: '/ask',
     hint: '<question>',
-    desc: 'Ask Vigil your question in chat',
-    runs: 'Opens Ask Vigil',
+    desc: 'Ask SENTRIX your question in chat',
+    runs: 'Opens Ask SENTRIX',
     later: false,
     takesFile: true,
     args: { kind: 'free' },
     blocked: ({ text }) => (text ? null : 'Add a question'),
-    preview: ({ text }, { attachment }) => ({ line: `Ask Vigil: ${text}${attachment?.status === 'ready' ? ` (with ${attachment.name})` : ''}` }),
+    preview: ({ text }, { attachment }) => ({ line: `Ask SENTRIX: ${text}${attachment?.status === 'ready' ? ` (with ${attachment.name})` : ''}` }),
     run: async ({ text }, ctx) => {
       ctx.ask(text)
     },
@@ -233,7 +233,7 @@ export type Section =
   | 'Alerts'
   | 'Pages'
   | 'Agents & workflows'
-  | 'Ask Vigil'
+  | 'Ask SENTRIX'
 
 export interface BoardLink {
   key: string
@@ -337,7 +337,7 @@ export type HuntAttachment =
       pasted: boolean
       pages: number
       condensed: boolean
-      /** The text a run or Ask Vigil reads: extracted, or condensed to fit. */
+      /** The text a run or Ask SENTRIX reads: extracted, or condensed to fit. */
       text: string
       proposal: HuntProposal | null
     }
@@ -430,7 +430,7 @@ export function tagText(row: PaletteRow): string {
     case 'Recent':
       return 'Search'
     case 'Ask':
-      return 'Opens Ask Vigil'
+      return 'Opens Ask SENTRIX'
     case 'Command':
       return row.disabled ? 'Later' : 'Command'
     case 'Argument':
@@ -695,10 +695,10 @@ function askRow(query: string): PaletteRow {
   const q = query.trim()
   return {
     key: 'ask:vigil',
-    label: q ? `Ask Vigil: “${q}”` : 'Ask Vigil about this page',
+    label: q ? `Ask SENTRIX: “${q}”` : 'Ask SENTRIX about this page',
     hint: '',
     dest: 'Ask',
-    section: 'Ask Vigil',
+    section: 'Ask SENTRIX',
     icon: 'sparkle',
     desc: q ? 'Opens chat with your question' : 'Opens chat with this page as context',
     disabled: false,

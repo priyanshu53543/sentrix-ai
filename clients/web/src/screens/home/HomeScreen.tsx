@@ -1136,7 +1136,7 @@ export default function HomeScreen({ openCase, startTour, fillCommand, onCommand
             <div className="home-ready" id={HOME_SETUP_ID}>
               <div className="home-ready-head">
                 <div>
-                  <h2>Get Vigil ready</h2>
+                  <h2>Get SENTRIX ready</h2>
                   <p>Tick steps off as you go.</p>
                 </div>
                 <div className="home-head-actions">

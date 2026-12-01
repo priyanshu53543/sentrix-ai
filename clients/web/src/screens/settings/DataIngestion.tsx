@@ -1466,7 +1466,7 @@ export function StreamsCard({ notify }: SectionProps) {
             <tr>
               <th>
                 Source
-                <span className="col-low-note">Settings are hidden while Ask Vigil is open</span>
+                <span className="col-low-note">Settings are hidden while Ask SENTRIX is open</span>
               </th>
               <th className="col-low">Settings</th>
               <th>Status</th>

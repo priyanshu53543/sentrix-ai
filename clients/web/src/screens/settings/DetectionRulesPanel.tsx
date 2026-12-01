@@ -219,7 +219,7 @@ export default function DetectionRulesPanel({ notify }: SectionProps) {
               <tr>
                 <th>
                   Rule source
-                  <span className="col-low-note">Format, deploy target and where are hidden while Ask Vigil is open</span>
+                  <span className="col-low-note">Format, deploy target and where are hidden while Ask SENTRIX is open</span>
                 </th>
                 <th className="col-low">Format</th>
                 <th className="col-low">Deploy target</th>

@@ -229,7 +229,7 @@ export default function FederationSection({ notify }: SectionProps) {
                 <tr>
                   <th style={{ minWidth: 'var(--col-main-min)' }}>
                     Source
-                    <span className="col-low-note">Poll every, the severity floor and errors are hidden while Ask Vigil is open</span>
+                    <span className="col-low-note">Poll every, the severity floor and errors are hidden while Ask SENTRIX is open</span>
                   </th>
                   <th>On</th>
                   <th className="col-low">Poll every</th>

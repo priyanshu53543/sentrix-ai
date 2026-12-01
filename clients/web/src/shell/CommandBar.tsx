@@ -273,7 +273,7 @@ export default function CommandBar({
     }
   }
 
-  // Ask Vigil gets the read file with the question; one still being read, or refused, holds it back.
+  // Ask SENTRIX gets the read file with the question; one still being read, or refused, holds it back.
   const ask = useCallback((text?: string): boolean => {
     if (attachment?.status === 'reading') {
       notify('info', `Still reading ${attachment.name}`)
@@ -463,11 +463,11 @@ export default function CommandBar({
           data-lpignore="true"
           data-bwignore
           data-form-type="other"
-          aria-label="Find a case, ask Vigil, or run a command"
+          aria-label="Find a case, ask SENTRIX, or run a command"
           aria-expanded={open}
           aria-controls="vg-command-results"
           aria-activedescendant={open && rows[highlighted] ? rows[highlighted].key : undefined}
-          placeholder="Ask Vigil, search, or type / for a command"
+          placeholder="Ask SENTRIX, search, or type / for a command"
           value={query}
           onChange={(event) => {
             setQuery(event.target.value)
@@ -504,7 +504,7 @@ export default function CommandBar({
           }}
         >
           <Icon name="sparkle" size={placement === 'hero' ? 15 : 13} />
-          Ask Vigil
+          Ask SENTRIX
         </button>
       </div>
       {open && (
@@ -609,7 +609,7 @@ export default function CommandBar({
               <span><kbd>Enter</kbd> {enterAction.kind === 'run' ? 'run' : enterAction.label}</span>
             )}
             {(tabAction.kind === 'ask' || tabAction.kind === 'row') && (
-              <span><kbd>Tab</kbd> {tabAction.kind === 'row' ? tabAction.label : openCaseId ? 'ask on this case' : 'ask Vigil'}</span>
+              <span><kbd>Tab</kbd> {tabAction.kind === 'row' ? tabAction.label : openCaseId ? 'ask on this case' : 'ask SENTRIX'}</span>
             )}
             <span><kbd>/</kbd> commands</span>
           </div>

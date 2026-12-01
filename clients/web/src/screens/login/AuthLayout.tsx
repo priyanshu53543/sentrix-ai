@@ -45,10 +45,10 @@ export default function AuthLayout({ screenLabel, title, subtitle, message, chil
           </div>
 
           <div className="brand-body">
-            <h1>Vigilant, Open, Trustworthy.</h1>
+            <h1>Intelligent, Adaptive, Secure.</h1>
             <p>
-              Open source and community built, Vigil stands watch beside
-              your analysts on the journey toward greater autonomy.
+              AI-powered security operations that help analysts detect
+              threats, investigate incidents, and respond with greater confidence.
             </p>
           </div>
         </section>

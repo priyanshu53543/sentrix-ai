@@ -1785,7 +1785,7 @@ export function CasePage({
   const pillState = closed ? 'closed' : answeredHere ? (answer === 'reject' ? 'stopped' : 'executing') : stopped?.state ?? pill
   // Full page only: the drawer has its own Escape handler. Escape leaves the page unless something
   // else took the key (a menu or dialog is showing, or a text field has focus). A closed dialog that
-  // stays mounted, like the Ask Vigil dock, is aria-hidden and doesn't count.
+  // stays mounted, like the Ask SENTRIX dock, is aria-hidden and doesn't count.
   useEffect(() => {
     if (onExpand) return
     const onKey = (e: KeyboardEvent) => {

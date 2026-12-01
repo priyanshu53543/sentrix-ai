@@ -12,19 +12,19 @@ import { requestErrorMessage } from './requestErrorMessage'
 
 // The provider's callback lands on /login?sso_error=<code>; the real reason is on the trail (decision 7).
 const SSO_ERRORS: Record<string, string> = {
-  failed: "Vigil couldn't sign you in with SSO. Try again. If it keeps failing, tell your Vigil administrator.",
-  deactivated: 'Your Vigil account is deactivated. Ask your Vigil administrator to turn it back on.',
+  failed: "SENTRIX AI couldn't sign you in with SSO. Try again. If it keeps failing, tell your SENTRIX AI administrator.",
+  deactivated: 'Your SENTRIX AI account is deactivated. Ask your SENTRIX AI administrator to turn it back on.',
   email_not_verified:
-    "Your company sign-in hasn't verified your email address, so Vigil can't sign you in. Ask your IT team to verify it.",
+    "Your company sign-in hasn't verified your email address, so SENTRIX AI can't sign you in. Ask your IT team to verify it.",
   not_provisioned:
-    "Your account hasn't been set up in Vigil from your identity provider yet. If this lasts, ask your admin.",
+    "Your account hasn't been set up in SENTRIX AI from your identity provider yet. If this lasts, ask your admin.",
   break_glass_email:
     "This address belongs to a break-glass account. Ask an account manager to change that account's email to a mailbox your identity provider doesn't use.",
   break_glass_linked: 'This identity is linked to a break-glass account; ask the operator to move the mark.',
   expired: 'Your SSO sign-in waited too long for its second step. Sign in with SSO again.',
 }
 // The callback lands on /login?sso_step=1 when the provider's token didn't confirm MFA (#4757).
-const SSO_STEP_NOTE = "Your identity provider didn't confirm a second factor for this sign-in, so Vigil asks for its own."
+const SSO_STEP_NOTE = "Your identity provider didn't confirm a second factor for this sign-in, so SENTRIX AI asks for its own."
 // A plain navigation: the server answers with the provider's redirect.
 const SSO_START = `${basePath}/api/auth/sso/start`
 // A path the server returned, basePath included, as the router's location.
@@ -367,7 +367,7 @@ export default function LoginScreen() {
         : requireSso
           ? 'For break-glass accounts only. Everyone else signs in with SSO.'
           : ssoEnabled
-          ? 'Use your company sign-in or your Vigil password.'
+          ? 'Use your company sign-in or your SENTRIX AI password.'
           : 'Authenticate to access the operations console.'
 
   return (

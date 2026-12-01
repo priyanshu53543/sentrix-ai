@@ -221,7 +221,7 @@ export default function AuditSection({ notify }: SectionProps) {
             <span role="columnheader">Actor</span>
             <span role="columnheader">
               What it was
-              <span className="col-low-note">Outcome and marks are hidden while Ask Vigil is open</span>
+              <span className="col-low-note">Outcome and marks are hidden while Ask SENTRIX is open</span>
             </span>
             <span role="columnheader" className="col-low">Outcome</span>
             <span role="columnheader" className="col-low">Marks</span>

@@ -402,7 +402,7 @@ function PeopleAndRoles({ notify }: SectionProps) {
               <tr>
                 <th style={{ minWidth: 'var(--col-main-min)' }}>
                   Account
-                  <span className="col-low-note">Last login is hidden while Ask Vigil is open</span>
+                  <span className="col-low-note">Last login is hidden while Ask SENTRIX is open</span>
                 </th>
                 <th>Role</th>
                 <th>Sign-in &amp; MFA</th>
@@ -802,7 +802,7 @@ function RowMenu({ label, items }: { label: string; items: RowItem[] }) {
       const t = e.target as Node
       if (!btn.current?.contains(t) && !menu.current?.contains(t)) setPos(null)
     }
-    // fixed to where ⋯ was: once the page or the table scrolls, it would float off its row (not, say, Ask Vigil's thread)
+    // fixed to where ⋯ was: once the page or the table scrolls, it would float off its row (not, say, Ask SENTRIX's thread)
     const onScroll = (e: Event) => {
       const t = e.target as Node
       if (t === document || t.contains(btn.current)) setPos(null)
@@ -1131,7 +1131,7 @@ function RolesCard({
             <tr>
               <th style={{ minWidth: 'var(--col-main-min)' }}>
                 Role
-                <span className="col-low-note">Description is hidden while Ask Vigil is open</span>
+                <span className="col-low-note">Description is hidden while Ask SENTRIX is open</span>
               </th>
               <th className="col-low">Description</th>
               <th>Permissions</th>

@@ -614,7 +614,7 @@ function RulesTab({ goSettings, openChat, onImport }: Pick<ConsoleScreenProps, '
         {error && <div className="de-pad"><Failure>{error}</Failure></div>}
 
         {/* outside the 38px header row, whose height the virtual list counts on */}
-        <p className="col-low-note de-pad de-hide-note">The health column is hidden while Ask Vigil is open; the chips above still filter by it.</p>
+        <p className="col-low-note de-pad de-hide-note">The health column is hidden while Ask SENTRIX is open; the chips above still filter by it.</p>
         <div ref={listRef} className={`de-table list-scroll${loading ? ' loading' : ''}`} aria-busy={loading} data-testid="de-rules">
           <div className="de-tr de-th">
             {loading && <span className="de-th-busy" aria-hidden="true" />}

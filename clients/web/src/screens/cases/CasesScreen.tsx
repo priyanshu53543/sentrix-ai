@@ -619,7 +619,7 @@ function CasesTable({
           <div className="cg-row cg-head" role="row">
             <span role="columnheader"><span className="sr-only">Select</span></span>
             <span role="columnheader">Case</span>
-            <span role="columnheader">What it is<span className="col-low-note cg-hide-note">Kind, owner and time left are hidden while Ask Vigil is open</span></span>
+            <span role="columnheader">What it is<span className="col-low-note cg-hide-note">Kind, owner and time left are hidden while Ask SENTRIX is open</span></span>
             <span role="columnheader" className="col-low">Kind</span>
             <span role="columnheader">Severity</span>
             <span role="columnheader">Status</span>

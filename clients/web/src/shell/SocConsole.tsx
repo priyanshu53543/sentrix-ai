@@ -98,7 +98,7 @@ const NAV_COLLAPSE_BELOW = 1280
 const NAV_TOP_MAX = 600
 
 const setupTip = (left: number) =>
-  `Finish setting up Vigil: ${left === 1 ? '1 step is' : `${left} steps are`} left. Opens the setup steps on Home.`
+  `Finish setting up SENTRIX AI: ${left === 1 ? '1 step is' : `${left} steps are`} left. Opens the setup steps on Home.`
 
 export default function SocConsole() {
   return (
@@ -261,7 +261,7 @@ function SocConsoleInner() {
     [navigate],
   )
 
-  // The nav and the header's Ask Vigil button are unmounted in wall mode.
+  // The nav and the header's Ask SENTRIX button are unmounted in wall mode.
   // Mount the target before that stop, and close the dock so it does not sit
   // under the Ask stop's card.
   const prepareStop = useCallback((index: number) => {

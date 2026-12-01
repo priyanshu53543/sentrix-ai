@@ -14,7 +14,7 @@ import { layoutOutcomes } from './outcomeLayout'
 
 const CONNECT_DATA = '/settings?section=data'
 const EMPTY_TEXT =
-  'Nothing is connected yet. Connect a source on the left and its alerts flow through the Vigil engine to the outcomes on the right.'
+  'Nothing is connected yet. Connect a source on the left and its alerts flow through the SENTRIX engine to the outcomes on the right.'
 const MAX_SOURCES = 7
 // Triage files an alert with no data source under this chip
 const UNKNOWN_SOURCE = 'Unknown'
@@ -380,7 +380,7 @@ export default function FlowDiagram({ data, wall, onToggleWall, range, onRange }
             </div>
           )}
           <div className="ov-engine-label" style={{ left: cx - 92 * s, top: cy + 96 * s, width: 184 * s }}>
-            <b>Vigil engine</b>
+            <b>SENTRIX engine</b>
             {empty && <span>Waiting for data</span>}
           </div>
 

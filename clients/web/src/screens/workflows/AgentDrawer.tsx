@@ -200,7 +200,7 @@ export function AgentDrawer({
   onClose: () => void
   /** gets the saved agent's id, so the screen can reopen on it */
   onSaved: (saved: { id?: string }) => void
-  /** opens Ask Vigil under this agent; absent while the agent is off */
+  /** opens Ask SENTRIX under this agent; absent while the agent is off */
   onAsk?: () => void
 }) {
   const isCreate = agentId === null
@@ -353,7 +353,7 @@ export function AgentDrawer({
                 title={dirty ? 'Save or discard your changes first' : 'Start a conversation that runs under this agent'}
                 onClick={onAsk}
               >
-                <Icon name="sparkle" size={14} /> Ask Vigil
+                <Icon name="sparkle" size={14} /> Ask SENTRIX
               </button>
             )}
             <button type="button" className="vg-side-close" aria-label="Close" onClick={close}>

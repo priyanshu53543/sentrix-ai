@@ -17,7 +17,7 @@ export type SettingsSectionKey =
   | 'audit'
   | 'appearance'
 
-/** A file the command bar already read, handed to Ask Vigil with the question. */
+/** A file the command bar already read, handed to Ask SENTRIX with the question. */
 export interface SeedDocument {
   name: string
   text: string

@@ -191,7 +191,7 @@ export default function UserMenu({
         <a role="menuitem" href={feedbackHref(current, version)} target="_blank" rel="noreferrer">
           <Icon name="note" size={15} />
           Share feedback
-          <span className="user-pop-note">About Vigil{version ? ` · ${version}` : ''}</span>
+          <span className="user-pop-note">About SENTRIX AI{version ? ` · ${version}` : ''}</span>
         </a>
         <button role="menuitem" onClick={toggleScheme}>
           <Icon name={scheme === 'dark' ? 'sun' : 'moon'} size={15} />

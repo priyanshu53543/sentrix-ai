@@ -211,7 +211,7 @@ export default function SlaPoliciesSection({ notify }: SectionProps) {
               <tr>
                 <th style={{ minWidth: 'var(--col-main-min)' }}>
                   Policy
-                  <span className="col-low-note">Hours that count and Warn at are hidden while Ask Vigil is open</span>
+                  <span className="col-low-note">Hours that count and Warn at are hidden while Ask SENTRIX is open</span>
                 </th>
                 <th>Severity</th>
                 <th>Respond within</th>

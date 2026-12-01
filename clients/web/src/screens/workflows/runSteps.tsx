@@ -1,4 +1,4 @@
-/* A run's steps, as Watch run and the Ask Vigil dock both draw them: the step model read off the
+/* A run's steps, as Watch run and the Ask SENTRIX dock both draw them: the step model read off the
    run's record, and the cards that show one step each. */
 import { Cost } from '../../shared/cost'
 import { Icon } from '../../shared/icons'

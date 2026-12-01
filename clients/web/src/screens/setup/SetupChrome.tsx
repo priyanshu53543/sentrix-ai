@@ -67,7 +67,7 @@ interface RailProps {
 export function Rail({ steps, active, mark, onPick, onDemo, demoBusy }: RailProps) {
   return (
     <aside className="su-rail" aria-label="Setup steps">
-      <span className="su-rail-head">Set up Vigil</span>
+      <span className="su-rail-head">Set up SENTRIX</span>
       {steps.map((s, i) => {
         const m = mark(i + 1)
         return (

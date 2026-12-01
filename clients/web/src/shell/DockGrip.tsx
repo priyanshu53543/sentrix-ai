@@ -5,7 +5,7 @@ const STEP = 24
 
 /**
  * The dock's left edge: drag it, or focus it and use the arrow keys, to widen
- * or narrow Ask Vigil. Double-click or Home restores the default width.
+ * or narrow Ask SENTRIX. Double-click or Home restores the default width.
  */
 export function DockGrip({
   width,
@@ -60,7 +60,7 @@ export function DockGrip({
       className="chat-grip"
       role="separator"
       aria-orientation="vertical"
-      aria-label="Resize Ask Vigil"
+      aria-label="Resize Ask SENTRIX"
       aria-valuemin={min}
       aria-valuemax={max}
       aria-valuenow={width}

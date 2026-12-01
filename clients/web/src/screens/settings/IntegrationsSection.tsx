@@ -307,7 +307,7 @@ export default function IntegrationsSection({ notify }: SectionProps) {
             <tr>
               <th>
                 Integration
-                <span className="col-low-note">Last verified and what agents may do are hidden while Ask Vigil is open</span>
+                <span className="col-low-note">Last verified and what agents may do are hidden while Ask SENTRIX is open</span>
               </th>
               <th>Health</th>
                 <th className="col-low">
