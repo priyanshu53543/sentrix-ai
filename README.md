@@ -1,463 +1,236 @@
-# Vigil SOC
+# SENTRIX AI
+### Agentic AI Security Operations Platform
 
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Latest release](https://img.shields.io/github/v/release/Vigil-SOC/vigil)](https://github.com/Vigil-SOC/vigil/releases/latest)
-[![CI/CD Pipeline](https://github.com/Vigil-SOC/vigil/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/Vigil-SOC/vigil/actions/workflows/ci-cd.yml)
+**Intelligence That Defends.**
 
-Vigil is an open source, agentic AI SOC released under Apache 2.0. Your playbooks are plain-text Markdown files, your agent logic is readable code, and your integrations use an open standard ([MCP](https://modelcontextprotocol.io/)). It is a capability you own, not a black box you rent.
+SENTRIX AI is an AI-powered Security Operations Center (SOC) platform designed to help security analysts monitor alerts, investigate potential threats, manage incidents, and coordinate security workflows.
 
-Vigil runs on its own: a local clone, Docker, and any supported LLM provider (a local Ollama model works). [LogLM](https://www.deeptempo.ai/platform), DeepTempo's cybersecurity foundation model for [behavioral anomaly detection](https://www.deeptempo.ai/learning-center/behavioral-anomaly-detection), is an optional MCP integration you enable in Settings, not a prerequisite. Docs and community: [vigilsoc.org](https://vigilsoc.org).
+It combines specialist AI agents, configurable workflows, security integrations, and human-supervised response processes in one interface.
 
-**Vigil is GA.** Stable releases and a daily beta of `main` are published on the [releases page](https://github.com/Vigil-SOC/vigil/releases/latest). We believe it is the first AI SOC built for a human *on* the loop rather than *in* it.
-
-The project draws on the founders' experience building [StackStorm](https://github.com/StackStorm/st2) and supporting teams, including Netflix, that used it to reach high levels of automation carefully. One lesson carries through: the system can only demote its own autonomy, and only humans can promote it. Vigil checks projected cost and confidence before acting, and asks a human when either looks off.
-
-Vigil rests on three parts — **agents** you can read, fork, and rewire; **workflows** defined as Markdown files you edit directly; and **integrations** connected over MCP — plus the most important one: **you**. Contribute feedback, code, a star, or memes on Discord.
+> SENTRIX AI is a customized and rebranded fork of the open-source [Vigil SOC](https://github.com/Vigil-SOC/vigil) project. It builds upon the original project's architecture and capabilities while introducing a distinct identity and user-facing experience.
 
 ---
 
-## Agents
+## Overview
 
-Vigil ships a set of built-in specialist agents covering the core SOC roles — triage, investigation, threat hunting, correlation, response, reporting, ATT&CK mapping, forensics, threat intel, compliance, malware and network analysis — and you can add your own from the console. The set grows and changes with the project; the built-ins are manifests in [`core/agents/manifests/`](core/agents/manifests/) and are described at [vigilsoc.org/docs/agents](https://vigilsoc.org/docs/agents/).
+Security teams often face large volumes of alerts, fragmented security tools, and time-consuming investigation processes.
 
-Every agent can call Vigil's backend tools (findings, cases, approvals, detections, ATT&CK, threat intel, memory, skills) and the tools of whichever MCP integrations you have connected. Each agent's needs and prompt are visible in its manifest; every agent runs on the investigation model assignment.
+SENTRIX AI aims to make security operations more accessible and efficient by providing an intelligent platform where analysts can:
 
-Response actions are proposed as approval requests. A request from the Response agent always waits for an analyst. The daemon's executor carries out an approved action within about 30 seconds unless Stop holds it, and an AutoOps investigation that proposes containment pages PagerDuty when it is enabled. The approval pipeline records `isolate_host` actions but does not execute them; host isolation or quarantine happens only when an agent calls an EDR integration's tool directly.
+- Review and prioritize security alerts.
+- Investigate suspicious activity with AI assistance.
+- Organize incidents into cases.
+- Use specialist agents for different security tasks.
+- Coordinate repeatable investigation workflows.
+- Connect external security tools through integrations.
+- Review and approve proposed response actions.
 
-## Workflows
+The platform is designed around human-supervised security operations rather than unrestricted autonomous response.
 
-A workflow is a `WORKFLOW.md` file: YAML frontmatter that says what runs, and a Markdown body that explains it. Built-in workflows live under [`core/workflows/definitions/`](core/workflows/definitions/); edit them there, build your own from the Workflows screen, or disable the ones you don't use.
+## Key Features
 
-A workflow's `run_kind` decides how it executes:
+### 1. AI Security Assistant — Ask SENTRIX
+An AI-powered conversational interface for interacting with the security operations platform.
 
-| `run_kind` | How it runs | Built-in examples |
-|---|---|---|
-| `compose` (default) | Walks the declared `phases` in order, each phase handled by the named agent with the listed tools | Your custom workflows |
-| `investigate` | A single lead agent works the objectives and narrative; no phases | Incident Response, Full Investigation, Forensic Analysis, Cloud Incident |
-| `root_cause` | A single agent traces a confirmed compromise backward, step by step | Root Cause Analysis |
-| `hunt` / `adjudicate` | A lead runs a hypothesis loop, dispatching worker agents and deciding each next move from the evidence | Threat Hunt, Shadow Adjudication |
+### 2. Specialist AI Agents
+The underlying platform provides specialist agents for tasks such as:
 
-Start one from chat, for example `"Run incident response on finding f-20260215-abc123"`, or from the Workflows screen.
+- Alert triage
+- Security investigations
+- Threat hunting
+- Incident response
+- Threat intelligence
+- MITRE ATT&CK mapping
+- Forensics and reporting
 
-### Create your own workflow
+### 3. Security Alert Management
+A centralized interface for reviewing findings, understanding their severity, and managing investigation status.
 
-```markdown
----
-name: phishing-triage
-description: "Triage and investigate phishing reports from user submissions."
-use_case: "A user reports a suspicious email and the SOC needs to assess, investigate, and contain."
-trigger_examples:
-  - "Run phishing triage on finding f-20260401-abc123"
-objectives:
-  - "Decide whether the reported mail is malicious"
-  - "Contain it without waiting on a second report"
-phases:
-  - id: assess
-    agent: triage
-    name: "Assess the Report"
-    tools: [get_finding, list_findings]
-    instructions: |
-      Fetch the finding, extract sender/domain/URLs, score severity, check for
-      known-bad indicators. Hand on the verdict and the indicators you found.
+### 4. Case Management
+Organize related findings and investigation activity into security cases.
 
-  - id: investigate
-    agent: investigator
-    name: "Investigate"
-    tools: [get_finding, search_detections]
-    instructions: |
-      Correlate with detection rules. Build an evidence timeline. Hand on the
-      timeline and related findings.
+### 5. Workflow Automation
+Define repeatable security workflows using Markdown-based workflow definitions.
 
-  - id: contain
-    agent: responder
-    name: "Contain"
-    tools: [shell, update_case]
-    approval_required: true
-    instructions: |
-      If confirmed malicious: block the sender domain, quarantine matching emails,
-      and plan remediation with confidence scores.
----
+### 6. Security Integrations
+Connect external security platforms through the Model Context Protocol (MCP), subject to the availability and configuration of individual integrations.
 
-# Phishing Triage Workflow
-
-An overview for whoever reads this file. The `phases` above are what actually
-runs, in the order written.
-```
-
-`approval_required: true` holds a phase for a human before it acts. Scaffold a new file with:
-
-```bash
-python scripts/create_workflow.py phishing-triage --agents triage,investigator,responder
-# creates core/workflows/definitions/phishing-triage/WORKFLOW.md
-```
-
----
-
-## Integrations
-
-Vigil connects agents to your existing tools through [MCP](https://modelcontextprotocol.io/). Integrations span SIEM and log search, EDR/XDR, cloud security (AWS, Azure, GCP), identity, threat intel, sandboxes, detection engineering, ticketing, chat and paging, network security, and data pipelines. The catalogue changes as vendors ship official MCP servers and contributors add new ones; [`mcp-config.json`](mcp-config.json) is the current list, and [vigilsoc.org/docs/integrations](https://vigilsoc.org/docs/integrations/) describes each one.
-
-An integration is one of two things:
-
-- **An upstream MCP server**: a vendor's or community's own server, pinned to a version in `mcp-config.json` (npx, uvx, Docker, or a remote endpoint).
-- **A vendor slice**: a server Vigil maintains at `core/integrations/<vendor>/tool.py`, used where no suitable upstream server exists. See [vendor slices](https://vigilsoc.org/docs/vendor-slices/).
-
-What an integration can do depends on its server: some are read-only lookups, others can act (for example, Microsoft Defender isolation or Carbon Black quarantine). The integrations docs list each one's tools.
-
-Some integrations are marked **Experimental** in Settings. These are CrowdStrike Falcon, SentinelOne, Microsoft Sentinel, the official Splunk MCP server, Google SecOps, Google Threat Intelligence, Joe Sandbox, vStrike, Atomic Red Team and CAPE Sandbox. The project has no free instance of these to test against (Atomic Red Team runs an operator's own runner; CAPE needs a KVM host), so they have never been run against a live one. They may not work. If you run one, please open an issue saying whether it worked, with your Vigil version.
-
-Enable and configure integrations under **Settings → Integrations**, or generate one from API docs with the **Custom Integration Builder**. If you build an integration you find useful, someone else will too. Please contribute it.
-
-**Vigil's own MCP server.** Vigil serves its SOC operations (findings, cases, approvals, hunts) at `/mcp`, the same tools its agents use. The finding, case, and approval tools that mirror frozen `/api/v1` operations are frozen: their names and input schemas are pinned in [`tools/mcp/frozen_tools.snapshot.json`](tools/mcp/frozen_tools.snapshot.json). The rest are served under the `0.x` terms in [`SECURITY.md`](SECURITY.md#supported-versions). To work Vigil from a Claude Code session, install [the Claude Code client](clients/claude-code/README.md): `claude plugin marketplace add Vigil-SOC/vigil@v<your Vigil version> --sparse .claude-plugin clients/claude-code`, then `claude plugin install vigil-soc@vigil`.
-
-**Detection rules.** The detection-engineering integration ([security-detections-mcp](https://www.npmjs.com/package/security-detections-mcp)) indexes community rule sets (Sigma, Splunk ESCU, Elastic, KQL) for search, coverage analysis, and gap identification. Vigil does not ship the rules; fetch them with `./scripts/setup_detection_repos.sh` (or `SETUP_DETECTION_REPOS=1 ./setup_dev.sh`).
-
----
-
-## What Vigil is not
-
-- **Not a SIEM or log store.** Vigil works on findings from your existing tools, connected over MCP. It does not ingest or retain raw telemetry.
-- **Not a detection-rule pack.** Community rule sets (Sigma, Splunk ESCU, Elastic, KQL) are fetched separately and indexed for search, coverage analysis, and gap identification. Vigil does not ship the rules and does not execute them.
-- **Not autonomous response.** Response actions are proposed as approval requests and wait for an analyst. No confidence score auto-approves an action.
-
----
-
-## Quick Start
-
-```bash
-git clone https://github.com/Vigil-SOC/vigil.git
-cd vigil
-./start.sh
-```
-
-Then open http://localhost:6988 and create the admin account on the bootstrap screen. While no account exists, the API prints a setup code in this terminal; enter it there.
-
-Sign-in cookies are `Secure` by default (`VIGIL_COOKIE_SECURE=true`), so the console needs HTTPS: Chromium accepts them on `http://localhost`, but reached by IP or hostname over plain HTTP (or in Safari, even on localhost) sign-in fails. Set `VIGIL_COOKIE_SECURE=false` only for loopback or SSH-tunnel access (see `env.example`).
-
-Security keys (WebAuthn) are tied to the hostname the console is reached at: set `VIGIL_CONSOLE_HOSTNAME` (no scheme or port) and keep `VIGIL_COOKIE_SECURE=true`, or use `localhost`; otherwise keys stay off and sign-in by password and authenticator app is unchanged ([security keys](docs/security-keys.md)).
-
-`start.sh` provisions the pinned Python with [uv](https://docs.astral.sh/uv/), installs dependencies, starts PostgreSQL, Redis, and the Bifrost LLM gateway in Docker, starts a host Ollama if one is installed (optional), initializes the schema and reference data, and launches the API, the agent layer, and the frontend. No LogLM or cloud API key is needed to reach a running UI.
-
-- **`AGENT_INTERNAL_TOKEN`** lets the agent layer talk to the API. `start.sh` (and `setup_dev.sh`) creates `.env` from `env.example` and fills an empty token with a random one; a value already set is kept. Without it the agent layer does not start: workflow runs stay queued and chat answers 503.
-- **Database passwords.** `POSTGRES_PASSWORD` (the database owner), `POSTGRES_APP_PASSWORD` (the `vigil_app` login the backend, daemon and workers use) and `POSTGRES_AGENT_PASSWORD` (the `vigil_agent` login the agent layer uses) are generated per install and kept in `.env`. `start.sh` fills an empty one, replaces one still holding a value an older `env.example` shipped, and sets the database to match `.env` on every start; Compose and the backend refuse a published value unless `DEV_MODE=true`.
-- **The SOC daemon** (alert polling, auto-triage) runs only with `./start.sh -d`; the foreground start says so. Setup's system checks show whether the daemon and the agent layer are running.
-- **Authentication is on by default.** No account or default password ships; the first visit creates the admin, using the setup code the API prints at startup while no account exists. `start.sh` creates the JWT signing secret at `~/.vigil/jwt_secret`. For an unauthenticated instance on your own machine, set `DEV_MODE=true` in `.env`; the backend announces the bypass on every startup.
-
-> **Stable vs. development build:** `main` is the active development branch. For a tested build, check out a release tag (`git checkout v<version>`) or pull a published image. Releases are listed on the [releases page](https://github.com/Vigil-SOC/vigil/releases/latest); how they are cut is in [releasing](docs/releasing.md).
->
-> | Image tag | Points to | Who it's for |
-> |---|---|---|
-> | `1.2.1`, `1.2` | An exact version | Production (recommended) |
-> | `stable` (same as `latest`) | The newest stable release | Anyone who wants stable without pinning |
-> | `beta` | The newest daily build of `main` | Our own deployments, testers |
->
-> Every `ghcr.io/vigil-soc/vigil-*` image (`backend`, `daemon`, `agent`, `mcp-runner`, `medic`, `medic-gateway`, `medic-dockerproxy`) is tagged this way. A beta also carries its own version, like `1.2.0-beta.20261115.42`; it never gets `latest` or `stable`, and that version tag is deleted 14 days after it is built, so pin to one only for a short test. `beta` is a daily build of `main` that may include database changes, and it is one-way: a database that has run a beta can't go back to the previous stable release.
->
-> Each release and beta also publishes, under its version only: the Helm chart at `oci://ghcr.io/vigil-soc/charts/vigil`, its dependencies vendored, and `ghcr.io/vigil-soc/vigil-release`, a scratch image holding `list.json` (every image an install runs, Vigil's and third-party, by index digest and per-platform digest) and the source tree it was built from. The release notes list each artifact's digest.
->
-> All of them are signed keyless: releases by [`.github/workflows/release.yml`](.github/workflows/release.yml), betas by [`beta.yml`](.github/workflows/beta.yml). Images are signed per index and per platform manifest. Verify an image, one of its platform manifests, the chart and the list (image tags drop the leading `v`; the certificate identity uses the git tag):
->
-> ```bash
-> ID=https://github.com/Vigil-SOC/vigil/.github/workflows/release.yml@refs/tags/v<version>
-> # A beta instead: ID=https://github.com/Vigil-SOC/vigil/.github/workflows/beta.yml@refs/heads/main
-> ISSUER=https://token.actions.githubusercontent.com
-> cosign verify --certificate-identity "$ID" --certificate-oidc-issuer "$ISSUER" ghcr.io/vigil-soc/vigil-backend:<version>
-> AMD64=$(docker buildx imagetools inspect --raw ghcr.io/vigil-soc/vigil-backend:<version> \
->   | jq -r '.manifests[] | select(.platform.architecture == "amd64") | .digest')
-> cosign verify --certificate-identity "$ID" --certificate-oidc-issuer "$ISSUER" "ghcr.io/vigil-soc/vigil-backend@$AMD64"
-> cosign verify --certificate-identity "$ID" --certificate-oidc-issuer "$ISSUER" ghcr.io/vigil-soc/charts/vigil:<version>
-> cosign verify --certificate-identity "$ID" --certificate-oidc-issuer "$ISSUER" ghcr.io/vigil-soc/vigil-release:<version>
-> ```
-
-### Prerequisites
-
-- **Docker** (running): PostgreSQL, Redis, and Bifrost run in containers.
-- **Node.js 20+**: runs the agent layer and the frontend. Without Node, neither starts and workflows cannot run.
-- **Git**.
-- **No system Python needed**: `start.sh` provisions the version pinned in `.python-version` with uv, independent of any Python you already have.
-- **An LLM provider** (optional to reach the UI): Anthropic (default), OpenAI, Google Vertex, or Ollama (local, no key). Configure it under **Settings → AI models → Providers & Keys**; see the [Bifrost notes](https://vigilsoc.org/docs/bifrost/). With no provider key, `scripts/local_model.sh` serves a small local model Bifrost can reach and prints the model id to use.
-
-### Windows (WSL2)
-
-> **Not yet tested inside WSL2 on a Windows machine.** `start.sh` runs end to end on Ubuntu 24.04, the distro `wsl --install` sets up, with its WSL2 branches switched on; Docker Desktop's integration and the Windows side are unverified. Please report what breaks.
-
-`start.sh` is a bash script, so run Vigil inside WSL2, not in PowerShell or Git Bash.
-
-- **WSL2 with Ubuntu** (`wsl --install -d Ubuntu` in an administrator PowerShell, then reboot). Inside Ubuntu: `sudo apt update && sudo apt install -y git curl`.
-- **Docker Desktop for Windows**, running, with **Settings → Resources → WSL integration** turned on for your Ubuntu distro. `docker ps` must work inside Ubuntu before you start.
-- **Node.js 20+ inside Ubuntu**, for example with [nvm](https://github.com/nvm-sh/nvm). Ubuntu's own `nodejs` package is older than 20, and a Windows Node install is not visible to the scripts. Without it, `start.sh` still starts the API but not the console or the agent layer, and its ready banner says so.
-- **Clone into the Linux home** (`~/vigil`), not under `/mnt/c`. On the Windows drive, auto-reload, file permissions and Docker mounts are slow or unreliable; `start.sh` warns if it finds itself there. The repo's `.gitattributes` keeps shell scripts on LF line endings even if Git for Windows made the checkout. That only applies to files checked out after it: if `start.sh` fails with `$'\r': command not found`, the clone predates it. Clone again inside Ubuntu, or run `git rm -r --cached -q . && git reset --hard` in the checkout (this discards uncommitted changes).
-- **Memory.** WSL2 takes up to half of the machine's RAM by default, and Docker Desktop runs inside it. On an 8 GB laptop, put this in `%UserProfile%\.wslconfig` and run `wsl --shutdown` in PowerShell:
-
-  ```ini
-  [wsl2]
-  memory=6GB
-  ```
-
-  On 8 GB, keep the local model small (`qwen2.5:1.5b`, about 1 GB) or use a hosted provider.
-- **Ollama** is optional. Ollama for Windows listens on Windows' localhost, which WSL2 does not share in its default networking, so `start.sh` will report it as not found (the containers may still reach it through Docker Desktop; the model list on the host side will not). Either install Ollama inside Ubuntu, or turn on `networkingMode=mirrored` under `[wsl2]` (Windows 11 22H2 or later). Neither setup is verified. `scripts/local_model.sh` stops with an explanation under Docker Desktop.
-
-Open http://localhost:6988 in your Windows browser; `start.sh` tries `wslview`, then `explorer.exe`, and the URL is in the ready banner either way.
-
-On Windows, use `start.sh` and `shutdown_all.sh`. The desktop app has no Windows build, and `scripts/vigil-upgrade.sh` and `scripts/vigil-backup.sh` are for a Linux server running Vigil under systemd.
-
-### Run
-
-```bash
-./start.sh              # interactive; Ctrl+C to stop
-./start.sh -d           # background: logs/ + pidfiles, also starts the SOC daemon
-./start.sh --with splunk   # add a profiled service (splunk, kafka, pgadmin, jaeger,
-./start.sh --all           #   prometheus, grafana, otel-collector), or all of them
-```
-
-Core services come from `.vigil-autostart` (or `$AUTOSTART_SERVICES`), defaulting to `postgres redis bifrost ollama`.
-
-| | URL |
-|---|---|
-| Frontend | http://localhost:6988 |
-| API | http://localhost:6987 |
-| API docs | http://localhost:6987/docs |
-
-### Shutdown
-
-```bash
-./shutdown_all.sh            # stop native processes; containers keep running
-./shutdown_all.sh -d         # stop everything; data is kept
-./shutdown_all.sh -d --full  # stop everything and PERMANENTLY DELETE all data volumes
-```
-
-`-d --full` runs `docker compose down -v`, which deletes every named volume in the compose file: `postgres_data` (database), `bifrost_data` (Bifrost config and keys), `vigil_home` (the Compose State Directory, including `master.key`), `vigil_investigations`, `redis_data`, `backup_repo` (the default on-box backup repository), `upgrade_state` (pre-upgrade restore points and upgrade history), and any optional-profile volumes. Keep backups outside the compose volumes (`VIGIL_BACKUP_REPO`) first. See `./shutdown_all.sh --help`.
-
-<details>
-<summary>Manual install (separate terminals)</summary>
-
-```bash
-# Python environment (uv fetches the interpreter in .python-version)
-uv python install
-uv venv --python "$(cat .python-version)" --python-preference only-managed venv
-source venv/bin/activate
-uv pip install -r requirements.lock
-cp env.example .env   # set AGENT_INTERNAL_TOKEN
-export PYTHONPATH="${PWD}:${PYTHONPATH}"
-
-# 1. Containers
-docker compose -f infra/docker/docker-compose.yml up -d postgres redis bifrost
-
-# 2. Schema. The upgrade one-shot creates it; the API does not.
-docker compose -f infra/docker/docker-compose.yml up -d upgrade
-
-# 3. API
-uvicorn services.api.main:app --host 127.0.0.1 --port 6987 --reload
-
-# 4. Agent layer (drains the queue workflow runs are enqueued to)
-scripts/agent_up.sh
-# optional: python -m services.worker   (ARQ LLM worker)
-
-# 5. Frontend
-cd clients/web && npm install && npm run dev
-```
-
-</details>
-
-### Run with Docker (full stack)
-
-```bash
-docker compose --env-file .env -f infra/docker/docker-compose.yml up -d
-```
-
-Run `./start.sh` (or `./setup_dev.sh` on a fresh checkout) once first: it writes the three database passwords into `.env`, and `up` stops with a one-line message while any is empty. Pass the repo-root `.env` explicitly, or the containers get none of its values and `AGENT_INTERNAL_TOKEN` reaches them empty. The `backend` container refuses to start without `JWT_SECRET_KEY`. Set it in `.env`, for example `export JWT_SECRET_KEY="$(cat ~/.vigil/jwt_secret)"` if `start.sh` has run before, or `openssl rand -base64 48`.
-
-The default set runs the database, cache, gateway, backup, API, and agent layer: everything a chat-driven workflow needs. Opt-in profiles add more: `daemon` (the SOC daemon plus the ARQ worker, for headless 24/7 monitoring), `dev`, `observability`, `splunk`, `kafka`, `elastic`, and `misp`:
-
-```bash
-docker compose --env-file .env -f infra/docker/docker-compose.yml --profile daemon up -d
-```
-
-**Change a database password.** Postgres keeps the owner password in its volume from the first start, so editing `.env` alone locks the owner out. Edit `POSTGRES_PASSWORD`, `POSTGRES_APP_PASSWORD` or `POSTGRES_AGENT_PASSWORD` in `.env` (keep them all different), then run `./start.sh`: it sets all three in the database from `.env` before anything logs in. Without `start.sh`, set them yourself first, then restart the stack:
-
-```bash
-docker exec -i deeptempo-postgres psql -U deeptempo -d deeptempo_soc <<'SQL'
-ALTER ROLE deeptempo PASSWORD '<new owner password>';
-ALTER ROLE vigil_app PASSWORD '<new vigil_app password>';
-ALTER ROLE vigil_agent PASSWORD '<new vigil_agent password>';
-SQL
-```
-
-On the host, `./start.sh -d` also runs the daemon (`services/daemon/main.py`), or run it alone against a running stack with `python services/daemon/main.py`.
-
-### Run released images
-
-Compose can run a release's images with nothing built on the host. Every image comes from one variable, each defaulting to what a checkout builds or pulls today:
-
-| Variable | Services | Default |
-|---|---|---|
-| `VIGIL_BACKEND_IMAGE` | `upgrade`, `backend`, `backup`, `backup-pre-upgrade`, `llm-worker` | `vigil-backend:local` |
-| `VIGIL_DAEMON_IMAGE` | `soc-daemon` | `vigil-daemon:local` |
-| `VIGIL_AGENT_IMAGE` | `agent-worker`, `agent-serve`, `agent-shell` | `vigil-agent:local` |
-| `VIGIL_MCP_RUNNER_IMAGE` | `mcp-runner-token`, `metrics-token`, `mcp-runner` | `vigil-mcp-runner:local` |
-| `VIGIL_MEDIC_IMAGE` | `medic` | `vigil-medic:local` |
-| `VIGIL_MEDIC_GATEWAY_IMAGE` | `medic-gateway` | `vigil-medic-gateway:local` |
-| `VIGIL_MEDIC_DOCKERPROXY_IMAGE` | `medic-dockerproxy` | `vigil-medic-dockerproxy:local` |
-| `VIGIL_POSTGRES_IMAGE` | `postgres` | `postgres:16-alpine@sha256:…` (pinned) |
-| `VIGIL_REDIS_IMAGE` | `redis` | `redis:7-alpine@sha256:…` (pinned) |
-| `VIGIL_BIFROST_IMAGE` | `bifrost` | `maximhq/bifrost:${BIFROST_IMAGE_TAG:-v2.2.1@sha256:…}` (pinned) |
-
-Load (or pull) the images first, set the variables in `.env` or the shell, then mint this install's secrets and start. `./start.sh secrets` needs only openssl, awk and Docker: no virtualenv, no package install, nothing started. It prints the two `export` lines below, because the JWT secret and the Redis password stay in `~/.vigil`, never in `.env`:
-
-```bash
-./start.sh secrets
-export JWT_SECRET_KEY="$(cat ~/.vigil/jwt_secret)"
-export REDIS_PASSWORD="$(cat ~/.vigil/redis_password)"
-scripts/medic/enable-compose.sh --secrets-only   # with Medic only
-docker compose --env-file .env --env-file ~/.vigil-medic/secrets/compose.env \
-  -f infra/docker/docker-compose.yml -f infra/docker/medic/docker-compose.medic.yml \
-  --profile daemon --profile medic up -d --no-build
-```
-
-Without Medic, leave out its `compose.env`, its Compose file and `--profile medic`. `--no-build` makes a missing image an error that names it (`No such image: …`) instead of a build. `scripts/medic/enable-compose.sh` builds no Medic image while any of the three Medic variables is set.
-
-**On Compose, an image's integrity holds when it is loaded, not when it runs.** Compose starts whatever the tag points at when the container is created, and anyone with Docker on the host can retag it afterwards. Verify each image when you load it (`cosign verify`, see [SECURITY.md](SECURITY.md)), and name it by digest (`ghcr.io/vigil-soc/vigil-backend@sha256:…`) to make a retag visible.
-
-The optional profiles (`dev`, `observability`, `splunk`, `kafka`, `elastic`, `misp`, `wazuh-sandbox`) are not covered: their images keep their fixed references and are pulled from their registries.
-
-### Install on Kubernetes
-
-```bash
-helm install vigil ./infra/helm/vigil \
-  --namespace vigil --create-namespace \
-  --set secrets.anthropicApiKey="$ANTHROPIC_API_KEY" \
-  --set secrets.postgresPassword="$(openssl rand -hex 24)" \
-  --set secrets.vigilAppPassword="$(openssl rand -hex 24)" \
-  --set secrets.jwtSecretKey="$(python -c 'import secrets; print(secrets.token_urlsafe(64))')"
-```
-
-See the [Helm guide](https://vigilsoc.org/docs/helm/) for values, external Postgres/Redis, ingress, and troubleshooting.
-
-### Desktop app
-
-The desktop app packages the stack without a source tree. It runs the backend and agent images from an offline tarball, alongside a bundled Bifrost gateway, so **Docker must be installed and running**. Bifrost reaches a host Ollama through `host.docker.internal`.
-
-```bash
-bash clients/desktop/scripts/bundle-image.sh linux/arm64   # tarball is arch-specific
-cd clients/desktop && npm run dist                          # macOS DMG / Linux AppImage
-```
-
-Local builds are ad-hoc signed, not notarized, so macOS may report the app as "damaged". Clear the quarantine with `xattr -dr com.apple.quarantine /Applications/Vigil.app`, or use **System Settings → Privacy & Security → Open Anyway**.
-
----
-
-## Getting help: the support bundle
-
-`vigil-support.sh` writes one redacted `tar.gz` you can attach to a support request. It is POSIX `sh`, runs on Linux and macOS, and uploads nothing.
-
-```bash
-sh scripts/vigil-support/vigil-support.sh   # from a checkout
-```
-
-Without a checkout, download `vigil-support-<version>.tar.gz` and its `.sha256` from the [release](https://github.com/Vigil-SOC/vigil/releases/latest), verify it, extract it, and run `sh vigil-support/vigil-support.sh`. Vigil Desktop shows the exact command under **Support Bundle Command…** in the tray menu. For a Helm install, run it from your own machine with your current `kubectl` context: `--mode helm [--release NAME --namespace NS]`.
-
-Re-run with `sudo` to include system logs that need elevation; the bundle still examines, and belongs to, the invoking user's install. `sudo` resets `VIGIL_DIR`, so pass `--state-dir` for a non-default State Directory.
-
-> **DATA NOTICE:** the bundle holds host information: hostname, the full process list with command lines, system logs, and disk usage. Known credential formats are redacted, but secrets in free log text cannot be guaranteed caught. Review it before you share it.
-
-When it finds a Vigil install, the bundle also collects its configuration, health output, container status, and logs. Secrets, keys, and database contents are never included; `SUMMARY.txt` lists what was left out. See [`scripts/vigil-support/README.md`](scripts/vigil-support/README.md).
-
-Pass `--medic` to also write Medic's section for the `--since` window: `medic/section.json` inside the archive, for the site's own team, and `<archive>.medic.json` beside it, the part that can go on a public defect report. Without the flag the run is unchanged, and the archive itself stays the site file the data notice describes.
+### 7. Human Approval
+Proposed response actions can be routed through approval requests so analysts retain control over important security decisions.
 
 ---
 
 ## Architecture
 
+SENTRIX AI inherits the underlying Vigil architecture.
+
+The major components include:
+
+| Component | Technology |
+|---|---|
+| Frontend | React, TypeScript, Vite |
+| Backend | Python |
+| Agent layer | Node.js |
+| Database | PostgreSQL |
+| Caching | Redis |
+| LLM Gateway | Bifrost |
+| AI models | Configurable LLM providers |
+| Integrations | Model Context Protocol (MCP) |
+| Deployment | Docker and local processes |
+
+### Architecture Flow
+
+```text
+        Security Data Sources
+                 |
+                 v
+        Security Integrations
+               (MCP)
+                 |
+                 v
+          SENTRIX Platform
+                 |
+       +---------+---------+
+       |         |         |
+       v         v         v
+    Findings   Cases    Workflows
+       |         |         |
+       +---------+---------+
+                 |
+                 v
+          AI Agent Layer
+                 |
+                 v
+          Ask SENTRIX
+                 |
+                 v
+        Analyst Recommendations
+                 |
+                 v
+         Human Approval
+                 |
+                 v
+       Approved Response Actions
 ```
-┌──────────────────────────────────────────────────────────────────┐
-│  Web console (React)  ·  Chat  ·  Desktop app  ·  /mcp clients    │
-└──────────────────────────────────────────────────────────────────┘
-                               │
-                               ▼
-┌──────────────────────────────────────────────────────────────────┐
-│  API (Python / FastAPI)                                           │
-│  Findings · Cases · Approvals · Detections · ATT&CK · Workflows   │
-└──────────────────────────────────────────────────────────────────┘
-                │ enqueue runs (BullMQ / Redis)      ▲ backend tools
-                ▼                                    │
-┌──────────────────────────────────────────────────────────────────┐
-│  Agent layer (TypeScript)                                         │
-│  Workflow runtimes: compose · investigate · root cause · hunt     │
-│  Agents call backend tools and MCP integration tools              │
-└──────────────────────────────────────────────────────────────────┘
-        │ model calls                       │ tool calls
-        ▼                                   ▼
-┌──────────────────────────┐  ┌────────────────────────────────────┐
-│  Bifrost LLM gateway     │  │  MCP integrations                  │
-│  Anthropic · OpenAI ·    │  │  SIEM · EDR · cloud · identity ·   │
-│  Vertex · Ollama         │  │  intel · sandbox · ticketing · …   │
-└──────────────────────────┘  └────────────────────────────────────┘
 
-  PostgreSQL: findings, cases, approvals, runs, settings
-  SOC daemon (optional): alert polling and auto-enrichment
+---
+
+## Installation
+
+### Prerequisites
+
+- Ubuntu or a supported Linux environment
+- Docker
+- Node.js 20+
+- Git
+- An LLM provider for AI functionality
+
+Windows users can run the project through Ubuntu on WSL2 with Docker Desktop integration.
+
+### Quick Start
+
+Clone the SENTRIX repository:
+
+```bash
+git clone https://github.com/priyanshu53543/sentrix-ai.git
+cd sentrix-ai
 ```
 
-## Project structure
+Start the application:
 
-```
-vigil/
-├── core/              # Shared Python library: domains (findings, cases, llm,
-│   │                  #   integrations, …) over a storage/platform tier
-│   ├── agents/        # Built-in agent definitions
-│   ├── integrations/  # Vendor slices and the MCP registry
-│   └── workflows/definitions/   # Built-in WORKFLOW.md files
-├── services/
-│   ├── api/           # FastAPI backend
-│   ├── agent/         # TypeScript agent layer (workflow runtimes, worker + serve)
-│   ├── daemon/        # Headless autonomous SOC
-│   └── worker/        # ARQ LLM worker
-├── clients/
-│   ├── web/           # React + Tailwind frontend
-│   └── desktop/       # Desktop app
-├── tools/mcp/         # Vigil's own MCP server and frozen tool snapshot
-├── mcp-config.json    # MCP integration catalogue
-└── infra/             # Docker Compose, Helm chart, DB init
+```bash
+./start.sh
 ```
 
-## Documentation
+Open the application:
 
-Guides live at **[vigilsoc.org/docs](https://vigilsoc.org/docs/)**:
+| Service | Address |
+|---|---|
+| SENTRIX Frontend | http://localhost:6988 |
+| Backend API | http://localhost:6987 |
+| API Documentation | http://localhost:6987/docs |
 
-| Doc | Contents |
-|-----|----------|
-| [Agents](https://vigilsoc.org/docs/agents/) | Built-in agents and how to customize them |
-| [Integrations](https://vigilsoc.org/docs/integrations/) | MCP integrations and setup |
-| [Detection engineering](https://vigilsoc.org/docs/detection-engineering/) | Rule search, coverage, and gaps |
-| [Chat-driven case management](https://vigilsoc.org/docs/chat-case-management/) | Building cases in natural language |
-| [Configuration](https://vigilsoc.org/docs/configuration/) | Environment variables, secrets, deployment |
-| [Helm](https://vigilsoc.org/docs/helm/) | Chart values, secrets, install |
-| [Splunk testing](https://vigilsoc.org/docs/splunk-testing/) · [Postgres → Splunk](https://vigilsoc.org/docs/postgres-to-splunk/) | Test data and export scripts |
-| [Contributing](https://vigilsoc.org/docs/contributing/) | How to contribute, DCO |
-| [Security keys](docs/security-keys.md) | The hostname and HTTPS rule, an internal CA for air-gapped consoles, and what "keys unavailable" means |
-| [Operator endpoints](docs/operator-endpoints.md) | API routes with no console screen: secrets backend status, dotenv → encrypted migration |
-| [Audit trail](docs/audit-trail.md) | What the trail keeps and does not rewrite, what a backup or a forwarded copy still holds, and that an account has no set end date |
-| [SECURITY.md](SECURITY.md) | Vulnerability reporting, supported versions, disclosure |
-| [VERSIONING.md](VERSIONING.md) | What is frozen, what is not, and how the contract changes |
-| [Adoption figures](docs/metrics.md) | Daily views, clones, stars, forks, and contributor history, published unaltered at [Vigil-SOC/metrics](https://github.com/Vigil-SOC/metrics) |
+Create your administrator account through the initial setup screen.
 
-## Contributing
+**Important:** The first-run setup process generates the required credentials and configuration. Keep your local `.env` file private.
 
-Contributions are welcome: bug fixes, integrations, agent prompts, workflows, or new agents. Join the community on [Discord](https://discord.gg/nVprk5uHGq).
+---
 
-1. Fork the repo and create a feature branch.
-2. Make your changes and test them.
-3. Open a pull request with a clear description.
+## AI Configuration
 
-See the [contributing guide](https://vigilsoc.org/docs/contributing/) for the full process.
+SENTRIX uses the underlying platform's configurable LLM provider system.
+
+To configure a provider:
+
+1. Open SENTRIX AI.
+2. Navigate to Settings.
+3. Open AI Models.
+4. Configure an available provider.
+5. Add the appropriate API credentials.
+6. Select an available model and assign it to the relevant agent.
+
+Supported provider options depend on the underlying platform and provider configuration.
+
+Never commit API keys, database passwords, authentication tokens, or other secrets to GitHub.
+
+---
+
+## Project Status
+
+SENTRIX AI is under active development.
+
+The current customized version includes:
+
+- SENTRIX AI branding and interface updates.
+- Custom logo and favicon.
+- Updated assistant identity: Ask SENTRIX.
+- Updated application titles and user-facing labels.
+- The underlying Vigil SOC application architecture.
+
+AI provider connectivity, individual integrations, live security data ingestion, and automated response capabilities must be configured and tested separately.
+
+Demo data should not be interpreted as live security telemetry.
+
+---
+
+## Roadmap
+
+Planned areas of development include:
+
+- Further SENTRIX-specific UI improvements.
+- Improved AI-assisted security investigations.
+- More comprehensive investigation summaries.
+- Additional security integrations.
+- Better incident visualization.
+- Improved reporting and analyst experience.
+- Testing and validation of AI-assisted workflows.
+
+---
+
+## Screenshots
+
+Screenshots and demonstration videos will be added as the project develops.
+
+---
+
+## Original Project and Attribution
+
+SENTRIX AI is derived from **[Vigil SOC](https://github.com/Vigil-SOC/vigil)**.
+
+We acknowledge the original Vigil developers and contributors for their open-source work.
+
+- Original project: https://github.com/Vigil-SOC/vigil
+- Original documentation: https://vigilsoc.org
+- Original license: Apache License 2.0
+
+This repository retains the original project's license and applicable attribution notices. SENTRIX-specific modifications are maintained in this repository.
 
 ## License
 
-Apache 2.0. See [LICENSE](LICENSE).
+This project is distributed under the Apache License 2.0, subject to the terms of the original project and its retained license notices.
 
-## References
+See [LICENSE](LICENSE) for details.
 
-- [Vigil](https://vigilsoc.org/): project homepage
-- [DeepTempo](https://deeptempo.ai): Vigil sponsor; LogLM connects via MCP as an optional detection layer
-- [Vigil-SOC/metrics](https://github.com/Vigil-SOC/metrics): the project's adoption figures, published daily so anyone can check them
-- [Model Context Protocol](https://modelcontextprotocol.io/): MCP specification
-- [SOCBench](https://socbench.org): open benchmark for AI in cybersecurity operations
+---
+
+**SENTRIX AI — Intelligence That Defends.**
